@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whole Mart | Orders</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="title-row"><h1>Orders</h1><a href="/">Back to store</a></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Weight</th><th>Total</th><th>Store WhatsApp</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    (async () => {
+      const orders = await (await fetch('/api/orders')).json();
+      const rows = document.getElementById('rows');
+      if (!orders.length) rows.insertRow().insertCell().textContent = 'No orders yet.';
+      for (const o of orders) {
+        const tr = rows.insertRow();
+        // textContent keeps customer input from being read as HTML
+        for (const text of [
+          o.order_no,
+          new Date(o.created_at).toLocaleString('en-IN'),
+          [o.customer_name, o.phone, o.address].join('\n'),
+          o.items.map((i) => `${i.product_name} ${i.pack_kg} kg x ${i.qty}`).join('\n'),
+          `${o.total_kg} kg`,
+          '₹' + o.total.toLocaleString('en-IN'),
+          o.whatsapp_status,
+        ]) {
+          const td = tr.insertCell();
+          td.style.whiteSpace = 'pre-line';
+          td.textContent = text;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

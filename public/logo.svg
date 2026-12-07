@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#fbd535"/>
+  <!-- tied grain sack -->
+  <path d="M22 11h20l-5 9c9 4 14 13 14 23 0 7-4 10-10 10H23c-6 0-10-3-10-10 0-10 5-19 14-23z" fill="#3c422e"/>
+  <path d="M25 20h14" stroke="#fff4ec" stroke-width="3" stroke-linecap="round"/>
+  <!-- ear of grain -->
+  <path d="M32 48V29" stroke="#fbd535" stroke-width="2.4" stroke-linecap="round"/>
+  <g fill="#fbd535">
+    <ellipse cx="32" cy="29" rx="2.6" ry="5"/>
+    <ellipse cx="27" cy="34" rx="2.6" ry="5" transform="rotate(-40 27 34)"/>
+    <ellipse cx="37" cy="34" rx="2.6" ry="5" transform="rotate(40 37 34)"/>
+    <ellipse cx="27" cy="41" rx="2.6" ry="5" transform="rotate(-40 27 41)"/>
+    <ellipse cx="37" cy="41" rx="2.6" ry="5" transform="rotate(40 37 41)"/>
+  </g>
+</svg>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whole Mart | Wholesale Grocery</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Myeongjo:wght@400;800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="/"><img src="/logo.svg" alt="">Whole Mart</a>
+      <nav class="links" aria-label="Main">
+        <button data-nav="rice">Rice</button>
+        <button data-nav="flour">Atta &amp; Flours</button>
+        <button data-nav="dals">Dals</button>
+        <button data-nav="sugar">Sugar &amp; Salt</button>
+      </nav>
+      <form class="search" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="search" type="search" placeholder="Search the shelf" aria-label="Search products">
+      </form>
+      <button class="signin-btn" id="signInBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span id="signInLabel">Sign In</span>
+      </button>
+      <button class="cart-btn" id="openCart" aria-label="Open cart">
+        <span class="cart-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6"/></svg>
+          <b id="cartCount">0</b>
+        </span>
+        <span id="cartTotal">₹0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="hero">
+      <section class="hero">
+        <div class="hero-photos" aria-hidden="true">
+          <img src="/photos/basmati.jpg" alt="">
+          <img src="/photos/toor-dal.jpg" alt="">
+          <img src="/photos/brown-rice.jpg" alt="">
+          <img src="/photos/poha.jpg" alt="">
+        </div>
+        <div class="hero-text wrap">
+          <p class="eyebrow">Wholesale grocery, 1 to 100 kg</p>
+          <h1>Stock the<br>whole shelf</h1>
+          <p>Rice, atta, dals and sugar by the sack, for shops, hotels and families. Order on WhatsApp.</p>
+          <button class="btn light" data-nav="shop">Shop the shelf</button>
+        </div>
+      </section>
+
+      <section class="band mustard">
+        <div class="wrap">
+          <h2>Pick. Pack. Send.<br>Order with Whole Mart.</h2>
+          <ul class="pills">
+            <li>1 · 5 · 10 · 50 · 100 kg</li>
+            <li>Bulk priced</li>
+            <li>WhatsApp ordering</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="feature wrap">
+        <img src="/photos/sona-masoori.jpg" alt="A bowl of white rice">
+        <div>
+          <h2>The Rice Shelf</h2>
+          <p>Six everyday rice items, from Sona Masoori to Poha. Each shows its price per kg, so you can see what a bigger sack saves you.</p>
+          <button class="btn" data-nav="rice">See all rice</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap" id="products">
+      <div class="section-head">
+        <h2><span id="heading">All Products</span> <small id="count"></small></h2>
+        <button class="view-all" data-nav="shop">View all</button>
+      </div>
+      <div class="filters">
+        <select class="chip main" id="catSelect" aria-label="Category"></select>
+        <label class="chip">Pack <select id="allPacks"></select></label>
+        <label class="chip">Price
+          <select id="price">
+            <option value="">Any</option>
+            <option value="0-500">Under ₹500</option>
+            <option value="500-2000">₹500 to ₹2,000</option>
+            <option value="2000-">Over ₹2,000</option>
+          </select>
+        </label>
+        <label class="chip sort">Sort by
+          <select id="sort">
+            <option value="default">Popular</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Sample items and prices, shown to demonstrate the design. Photos are representative.</p>
+    </section>
+
+    <section class="split">
+      <img src="/photos/wheat-atta.jpg" alt="A bowl of wheat flour">
+      <div>
+        <p class="eyebrow">From sack to shop</p>
+        <h2>Buy more,<br>pay less per kg.</h2>
+        <p>A 100 kg pack costs 12% less per kg than the 1 kg pack.</p>
+        <button class="btn" data-nav="offers">Shop 100 kg packs</button>
+      </div>
+    </section>
+
+    <section class="promises wrap">
+      <div>
+        <h3>Five pack sizes</h3>
+        <p>1, 5, 10, 50 and 100 kg, chosen on each item.</p>
+      </div>
+      <div>
+        <h3>Prices, stated plainly</h3>
+        <p>Every item shows MRP, our price and the price per kg.</p>
+      </div>
+      <div>
+        <h3>Ordered on WhatsApp</h3>
+        <p>Your order is saved, and the list goes to WhatsApp.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <p class="logo"><img src="/logo.svg" alt="">Whole Mart</p>
+        <p>Wholesale grocery</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <button data-nav="rice">Rice &amp; Rice Products</button>
+        <button data-nav="flour">Atta &amp; Flours</button>
+        <button data-nav="dals">Dals &amp; Pulses</button>
+        <button data-nav="sugar">Sugar &amp; Salt</button>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a id="contactLink" target="_blank" rel="noopener">WhatsApp us</a>
+        <a id="phoneLink"></a>
+        <a href="/credits">Photo credits</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener">💬 WhatsApp us</a>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Cart" hidden>
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Your cart</h2>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <section id="cartView">
+        <div id="cartLines"></div>
+        <form id="checkout" novalidate>
+          <div class="summary" id="summary"></div>
+          <h3>Delivery details</h3>
+          <label>Name / shop name<input name="name" autocomplete="name" maxlength="80" required></label>
+          <p class="account" id="account"></p>
+          <label>Delivery address<textarea name="address" autocomplete="street-address" maxlength="300" rows="3" required></textarea></label>
+          <p class="error" id="error" role="alert"></p>
+          <button class="primary" id="placeOrder">PLACE ORDER</button>
+        </form>
+      </section>
+
+      <section id="doneView" class="done" hidden>
+        <div class="tick">✓</div>
+        <h3>Order <span id="doneNo"></span> saved</h3>
+        <p>Total <b id="doneTotal"></b></p>
+        <p id="doneMsg"></p>
+        <a class="primary wa" id="waMine" target="_blank" rel="noopener"></a>
+        <a class="secondary" id="waSend" target="_blank" rel="noopener">ALSO SEND TO THE STORE</a>
+        <p class="warn" id="waWarn" hidden>No store number is set yet, so WhatsApp will ask you to pick a chat.</p>
+      </section>
+    </div>
+  </aside>
+
+  <dialog class="signin" id="signInDialog" aria-labelledby="signInTitle">
+    <form id="signInForm" novalidate>
+      <h2 id="signInTitle">Sign in</h2>
+      <p>Your order list goes to this WhatsApp number.</p>
+      <label>Mobile number
+        <span class="phone-input">+91<input id="signInPhone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10 digits"></span>
+      </label>
+      <p class="error" id="signInError" role="alert"></p>
+      <button class="primary">SIGN IN</button>
+      <button type="button" class="secondary" id="signInCancel">Cancel</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
