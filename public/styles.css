@@ -1,12 +1,12 @@
 :root {
   --green: #3c422e; --green-dark: #2a2f20; --linen: #fff4ec; --tile: #f6e6d9; --mustard: #fbd535; --lime: #9eef80;
   --line: #3c422e22; --muted: #6f7360;
-  --serif: "Nanum Myeongjo", Georgia, serif; --mono: "Courier Prime", "Courier New", monospace;
+  --serif: "Nanum Myeongjo", Georgia, serif; --sans: "Figtree", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font: 15px/1.5 var(--mono); color: var(--green); background: var(--linen); }
+body { margin: 0; font: 15px/1.5 var(--sans); color: var(--green); background: var(--linen); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button, select { cursor: pointer; }
@@ -52,10 +52,10 @@ svg { display: block; }
 .feature img { width: 100%; height: 380px; object-fit: cover; border-radius: 20px; }
 .feature h2, .split h2 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 52px); }
 
-#products { padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 70px; }
+#products { padding-top: 28px; padding-bottom: 56px; scroll-margin-top: 70px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .section-head h2 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); }
-.section-head small { font: 400 13px var(--mono); letter-spacing: 0; color: var(--muted); }
+.section-head small { font: 400 13px var(--sans); letter-spacing: 0; color: var(--muted); }
 .view-all { border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .chip { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; font-size: 13px; background: transparent; }
@@ -71,10 +71,11 @@ svg { display: block; }
 .card:hover .photo { transform: scale(1.03); }
 .card-art span { position: absolute; left: 12px; top: 12px; border-radius: 99px; background: var(--linen); padding: 3px 12px; font-size: 12px; font-weight: 700; }
 .card h3 { margin: 14px 0 8px; font-size: 19px; }
-.meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); }
-.meta select { border: 1px solid var(--line); border-radius: 10px; background: var(--linen); color: var(--green); padding: 4px 6px; font-weight: 700; }
-.price { margin: 10px 0; }
-.price strong { font-size: 19px; }
+.per-kg { margin: 0; font-size: 15px; }
+.per-kg b { font-size: 20px; }
+.pack { width: 100%; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--linen); padding: 8px; font-weight: 600; }
+.price { margin: 4px 0 10px; }
+.price strong { font-size: 17px; }
 .price s { margin-left: 8px; color: var(--muted); font-size: 13px; }
 .price em { margin-left: 8px; background: var(--lime); border-radius: 99px; padding: 1px 8px; font-size: 11px; font-style: normal; font-weight: 700; white-space: nowrap; }
 .add { width: 100%; margin-top: auto; height: 42px; border: 1px solid var(--green); border-radius: 10px; background: transparent; font-weight: 700; }
@@ -119,7 +120,6 @@ footer button:hover, footer a:hover { text-decoration: underline; }
 #checkout h3 { font-size: 19px; margin: 8px 0; }
 #checkout label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 #checkout input, #checkout textarea { display: block; width: 100%; margin-top: 3px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--green); font-size: 15px; }
-.account { margin: 0 0 8px; font-weight: 700; }
 .primary { display: block; width: 100%; border: 0; border-radius: 10px; background: var(--green); color: var(--linen); font-weight: 700; text-align: center; text-decoration: none; padding: 12px; }
 .primary:hover { background: var(--green-dark); }
 .primary:disabled { opacity: .6; }
@@ -134,7 +134,7 @@ footer button:hover, footer a:hover { text-decoration: underline; }
 .signin::backdrop { background: rgba(0,0,0,.4); }
 .signin h2 { margin: 0 0 4px; font-size: 24px; }
 .phone-input { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.phone-input input { flex: 1; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.phone-input input { flex: 1; width: auto; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 
 /* orders and credits pages */
 .credits a { color: inherit; }
@@ -158,16 +158,24 @@ footer button:hover, footer a:hover { text-decoration: underline; }
   .logo { gap: 7px; font-size: 20px; }
   .logo img { width: 32px; height: 32px; }
   .signin-btn, .cart-btn { gap: 5px; font-size: 13px; }
+  .top-row { padding-top: 8px; padding-bottom: 8px; row-gap: 6px; }
+  .search input { padding: 6px 0; }
+  .links { justify-content: space-between; gap: 14px; font-size: 14px; }
+  .cart-icon { width: 36px; height: 36px; }
   .hero { min-height: 520px; }
   .hero-photos { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  #products { padding-top: 16px; scroll-margin-top: 140px; }
+  .section-head { margin-bottom: 10px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
+  .filters .chip { flex: none; }
+  .wa-float { right: 12px; bottom: 12px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; font-size: 22px; }
+  .wa-float span, .signed-number { display: none; }
   .band { padding: 44px 0; }
   .feature, .split, .promises, footer .wrap { grid-template-columns: 1fr; gap: 20px; }
   .split { gap: 0; }
   .feature img { height: 240px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 26px 12px; }
   .card h3 { font-size: 16px; }
-  .meta { flex-direction: column; align-items: flex-start; }
-  .price strong { font-size: 17px; }
   .price s, .price em { margin-left: 4px; }
   .chip.sort { margin-left: 0; }
 }

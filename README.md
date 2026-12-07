@@ -35,8 +35,8 @@ Set `whatsappNumber` in `config.json` with the country code and no `+` or spaces
 (`91` followed by the 10-digit number), then restart.
 `910000000000` is a dummy placeholder: nothing sent to it reaches anyone.
 
-Customers sign in with their mobile number before ordering. The number is not verified;
-that needs an OTP service.
+Customers enter their mobile number with the order, or beforehand with **Sign In**. The number
+is not verified; that needs an OTP service.
 
 An order is saved to the database first. With automatic sending set up (below), the store
 gets it on WhatsApp with no tap. Otherwise, or if sending fails, the customer sees

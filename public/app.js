@@ -45,13 +45,11 @@ function card(p) {
   return `<article class="card">
     <div class="card-art">${photo(p)}<span>${kg} kg</span></div>
     <h3>${p.name}</h3>
-    <div class="meta">
-      <select data-pack="${p.id}" aria-label="Pack size for ${p.name}">
-        ${WEIGHTS.map((w) => `<option value="${w}" ${w === kg ? 'selected' : ''}>${w} kg</option>`).join('')}
-      </select>
-      <span>₹${(pack.price / kg).toFixed(2)} / kg</span>
-    </div>
+    <p class="per-kg"><b>₹${(pack.price / kg).toFixed(2)}</b> per kg</p>
     <div class="price"><strong>${rupees(pack.price)}</strong><s>${rupees(pack.mrp)}</s><em>${off}% off</em></div>
+    <select class="pack" data-pack="${p.id}" aria-label="Pack size for ${p.name}">
+      ${WEIGHTS.map((w) => `<option value="${w}" ${w === kg ? 'selected' : ''}>${w} kg pack</option>`).join('')}
+    </select>
     ${line ? stepper(p.id, kg, line.qty) : `<button class="add" data-add="${p.id}" aria-label="Add ${p.name} to cart">Add to cart</button>`}
   </article>`;
 }
@@ -144,9 +142,8 @@ function openDrawer(open) {
 }
 
 function renderAccount() {
-  $('signInLabel').textContent = phone ? `${phone} · Sign out` : 'Sign In';
-  $('account').textContent = phone ? `WhatsApp / mobile: +91 ${phone}` : 'Sign in with your mobile number to place the order.';
-  $('placeOrder').textContent = phone ? 'PLACE ORDER' : 'SIGN IN TO PLACE ORDER';
+  $('signInLabel').innerHTML = phone ? `<span class="signed-number">${phone} · </span>Sign out` : 'Sign In';
+  $('phone').value = phone;
 }
 
 function openSignIn() {
@@ -213,19 +210,27 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && !$('signInDial
 
 $('checkout').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (!phone) return openSignIn();
   const button = $('placeOrder');
   const form = new FormData(e.target);
+  const entered = form.get('phone').trim();
+  if (!validPhone(entered)) {
+    $('error').textContent = 'Enter a 10-digit mobile number.';
+    return;
+  }
   button.disabled = true;
   $('error').textContent = '';
   try {
     const res = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...Object.fromEntries(form), phone, items: cart }),
+      body: JSON.stringify({ ...Object.fromEntries(form), items: cart }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
+    // Remember the number for the next order.
+    phone = entered;
+    localStorage.setItem('wm-phone', phone);
+    renderAccount();
 
     cart = [];
     localStorage.removeItem('wm-cart');

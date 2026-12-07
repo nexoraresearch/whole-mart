@@ -7,7 +7,7 @@
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Myeongjo:wght@400;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Nanum+Myeongjo:wght@400;800&display=swap">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -55,25 +55,6 @@
         </div>
       </section>
 
-      <section class="band mustard">
-        <div class="wrap">
-          <h2>Pick. Pack. Send.<br>Order with Whole Mart.</h2>
-          <ul class="pills">
-            <li>1 · 5 · 10 · 50 · 100 kg</li>
-            <li>Bulk priced</li>
-            <li>WhatsApp ordering</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="feature wrap">
-        <img src="/photos/sona-masoori.jpg" alt="A bowl of white rice">
-        <div>
-          <h2>The Rice Shelf</h2>
-          <p>Six everyday rice items, from Sona Masoori to Poha. Each shows its price per kg, so you can see what a bigger sack saves you.</p>
-          <button class="btn" data-nav="rice">See all rice</button>
-        </div>
-      </section>
     </div>
 
     <section class="wrap" id="products">
@@ -103,6 +84,26 @@
       </div>
       <div class="grid" id="grid"></div>
       <p class="note">Sample items and prices, shown to demonstrate the design. Photos are representative.</p>
+    </section>
+
+    <section class="band mustard">
+      <div class="wrap">
+        <h2>Pick. Pack. Send.<br>Order with Whole Mart.</h2>
+        <ul class="pills">
+          <li>1 · 5 · 10 · 50 · 100 kg</li>
+          <li>Bulk priced</li>
+          <li>WhatsApp ordering</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="feature wrap">
+      <img src="/photos/sona-masoori.jpg" alt="A bowl of white rice">
+      <div>
+        <h2>The Rice Shelf</h2>
+        <p>Six everyday rice items, from Sona Masoori to Poha. Each shows its price per kg, so you can see what a bigger sack saves you.</p>
+        <button class="btn" data-nav="rice">See all rice</button>
+      </div>
     </section>
 
     <section class="split">
@@ -153,7 +154,7 @@
     </div>
   </footer>
 
-  <a class="wa-float" id="waFloat" target="_blank" rel="noopener">💬 WhatsApp us</a>
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp us">💬<span> WhatsApp us</span></a>
 
   <div class="overlay" id="overlay" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Cart" hidden>
@@ -169,7 +170,9 @@
           <div class="summary" id="summary"></div>
           <h3>Delivery details</h3>
           <label>Name / shop name<input name="name" autocomplete="name" maxlength="80" required></label>
-          <p class="account" id="account"></p>
+          <label>Mobile number (WhatsApp)
+            <span class="phone-input">+91<input name="phone" id="phone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10 digits" required></span>
+          </label>
           <label>Delivery address<textarea name="address" autocomplete="street-address" maxlength="300" rows="3" required></textarea></label>
           <p class="error" id="error" role="alert"></p>
           <button class="primary" id="placeOrder">PLACE ORDER</button>
