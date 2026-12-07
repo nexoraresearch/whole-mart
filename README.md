@@ -15,7 +15,8 @@ npm start
 
 ## Cloudflare
 
-The online store runs from `worker.js` (Workers), with orders in a D1 database.
+The online store is at https://nexoraresearch.whole-mart.workers.dev. It runs from `worker.js`
+(Cloudflare Workers), with orders in a D1 database.
 
 ```powershell
 npm run cf:deploy

@@ -7,6 +7,23 @@ const { WA_NUMBER, BadRequest, orderNo, parseOrder, catalogResponse, orderRespon
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const visitor = (request) => request.headers.get('CF-Connecting-IP') || 'unknown';
 
+// Allows 10 of each action per visitor per minute. Visitor addresses are stored only as hashes.
+async function allowed(db, action, request) {
+  const minute = Math.floor(Date.now() / 60_000);
+  const hash = new Uint8Array(await digest(visitor(request)));
+  const key = action + ':' + Array.from(hash, (b) => b.toString(16).padStart(2, '0')).join('');
+  const [, counted] = await db.batch([
+    db.prepare('DELETE FROM rate_limits WHERE minute < ?').bind(minute),
+    db
+      .prepare(
+        `INSERT INTO rate_limits (key, minute, count) VALUES (?, ?, 1)
+         ON CONFLICT (key) DO UPDATE SET count = count + 1 RETURNING count`
+      )
+      .bind(key, minute),
+  ]);
+  return counted.results[0].count <= 10;
+}
+
 async function saveOrder(db, order) {
   // A batch is one transaction, so MAX(id) is the order inserted just above.
   const items = db.prepare(
@@ -72,14 +89,12 @@ async function refuseAdmin(request, env) {
   }
   if (crypto.subtle.timingSafeEqual(await digest(password), await digest(env.ADMIN_PASSWORD))) return null;
   // Slow down password guessing.
-  const { success } = await env.LIMITER.limit({ key: 'admin:' + visitor(request) });
-  return success ? ask() : json({ error: 'Too many attempts. Wait a minute.' }, 429);
+  return (await allowed(env.DB, 'admin', request)) ? ask() : json({ error: 'Too many attempts. Wait a minute.' }, 429);
 }
 
 async function placeOrder(request, env) {
   if (!(request.headers.get('Content-Type') || '').startsWith('application/json')) throw new BadRequest('Expected JSON.');
-  const { success } = await env.LIMITER.limit({ key: 'order:' + visitor(request) });
-  if (!success) return json({ error: 'Too many orders at once. Please wait a minute.' }, 429);
+  if (!(await allowed(env.DB, 'order', request))) return json({ error: 'Too many orders at once. Please wait a minute.' }, 429);
 
   const text = await request.text();
   if (text.length > 50_000) throw new BadRequest('Order is too large.');
