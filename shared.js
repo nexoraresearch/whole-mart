@@ -12,10 +12,8 @@ class BadRequest extends Error {}
 // Prices always come from the catalogue, never from the browser.
 function parseOrder(body) {
   const name = String(body?.name ?? '').trim().replace(/\s+/g, ' ');
-  const phone = String(body?.phone ?? '').replace(/\D/g, '');
   const address = String(body?.address ?? '').trim().replace(/\s+/g, ' ');
   if (name.length < 2 || name.length > 80) throw new BadRequest('Enter your name or shop name.');
-  if (!/^[6-9]\d{9}$/.test(phone)) throw new BadRequest('Enter a 10-digit mobile number.');
   if (address.length < 5 || address.length > 300) throw new BadRequest('Enter a delivery address.');
   if (!Array.isArray(body.items) || !body.items.length || body.items.length > 100) {
     throw new BadRequest('Your cart is empty.');
@@ -33,7 +31,9 @@ function parseOrder(body) {
 
   return {
     name,
-    phone,
+    // Not asked for: the seller sees the number on the customer's WhatsApp message.
+    // The database column stays for older orders.
+    phone: '',
     address,
     items,
     total: items.reduce((sum, i) => sum + i.total, 0),
@@ -51,13 +51,12 @@ function whatsappMessage(id, order) {
     `*Total: ${rupees(order.total)}*`,
     '',
     `Name: ${order.name}`,
-    `Phone: ${order.phone}`,
     `Address: ${order.address}`,
   ].join('\n');
 }
 
-// Defaults to the store. With no number configured, WhatsApp asks the sender to pick a chat.
-const whatsappUrl = (text, number = WA_NUMBER) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+// Always the seller. With no number configured, WhatsApp asks the sender to pick a chat.
+const whatsappUrl = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
 const catalogResponse = () => ({
   categories: CATEGORIES,
@@ -72,13 +71,12 @@ const orderResponse = (id, order, storeNotified) => ({
   orderNo: orderNo(id),
   total: order.total,
   whatsappUrl: whatsappUrl(whatsappMessage(id, order)),
-  customerWhatsappUrl: whatsappUrl(whatsappMessage(id, order), '91' + order.phone),
 });
 
 // Values for the automatic WhatsApp template.
 const storeNotice = (id, order) => ({
   orderNo: orderNo(id),
-  customer: `${order.name} (${order.phone})`,
+  customer: order.name,
   lines: order.items.map((i) => `${i.name} ${i.kg} kg x ${i.qty}`),
   total: `${rupees(order.total)} for ${order.totalKg} kg`,
   address: order.address,

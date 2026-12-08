@@ -24,10 +24,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="search" type="search" placeholder="Search the shelf" aria-label="Search products">
       </form>
-      <button class="signin-btn" id="signInBtn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-        <span id="signInLabel">Sign In</span>
-      </button>
       <button class="cart-btn" id="openCart" aria-label="Open cart">
         <span class="cart-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6"/></svg>
@@ -170,9 +166,6 @@
           <div class="summary" id="summary"></div>
           <h3>Delivery details</h3>
           <label>Name / shop name<input name="name" autocomplete="name" maxlength="80" required></label>
-          <label>Mobile number (WhatsApp)
-            <span class="phone-input">+91<input name="phone" id="phone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10 digits" required></span>
-          </label>
           <label>Delivery address<textarea name="address" autocomplete="street-address" maxlength="300" rows="3" required></textarea></label>
           <p class="error" id="error" role="alert"></p>
           <button class="primary" id="placeOrder">PLACE ORDER</button>
@@ -184,25 +177,11 @@
         <h3>Order <span id="doneNo"></span> saved</h3>
         <p>Total <b id="doneTotal"></b></p>
         <p id="doneMsg"></p>
-        <a class="primary wa" id="waMine" target="_blank" rel="noopener"></a>
-        <a class="secondary" id="waSend" target="_blank" rel="noopener">ALSO SEND TO THE STORE</a>
+        <a class="primary wa" id="waSend" target="_blank" rel="noopener">SEND ORDER ON WHATSAPP</a>
         <p class="warn" id="waWarn" hidden>No store number is set yet, so WhatsApp will ask you to pick a chat.</p>
       </section>
     </div>
   </aside>
-
-  <dialog class="signin" id="signInDialog" aria-labelledby="signInTitle">
-    <form id="signInForm" novalidate>
-      <h2 id="signInTitle">Sign in</h2>
-      <p>Your order list goes to this WhatsApp number.</p>
-      <label>Mobile number
-        <span class="phone-input">+91<input id="signInPhone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" placeholder="10 digits"></span>
-      </label>
-      <p class="error" id="signInError" role="alert"></p>
-      <button class="primary">SIGN IN</button>
-      <button type="button" class="secondary" id="signInCancel">Cancel</button>
-    </form>
-  </dialog>
 
   <script src="/app.js"></script>
 </body>

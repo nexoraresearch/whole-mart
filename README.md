@@ -31,17 +31,13 @@ run `npx wrangler d1 migrations apply DB --local`, then `npm run cf:dev`.
 
 ## WhatsApp number
 
-Set `whatsappNumber` in `config.json` with the country code and no `+` or spaces
-(`91` followed by the 10-digit number), then restart.
-`910000000000` is a dummy placeholder: nothing sent to it reaches anyone.
+Orders go to the seller's number, `whatsappNumber` in `config.json` (country code and no `+` or
+spaces), then restart or deploy again. It is shown on the store page.
 
-Customers enter their mobile number with the order, or beforehand with **Sign In**. The number
-is not verified; that needs an OTP service.
-
-An order is saved to the database first. With automatic sending set up (below), the store
-gets it on WhatsApp with no tap. Otherwise, or if sending fails, the customer sees
-**Also send to the store**, which opens WhatsApp with the list filled in.
-**Send to my WhatsApp** (the signed-in number) always needs the customer to press Send.
+Customers are not asked for a mobile number. An order is saved to the database first. With
+automatic sending set up (below), the seller gets it on WhatsApp with no tap. Otherwise, or if
+sending fails, the customer taps **Send order on WhatsApp** and presses Send, and the seller sees
+their number on that message. An order that is saved but never sent has no phone number.
 
 ## Automatic sending to the store
 
@@ -79,4 +75,4 @@ accepted the message, not that it was delivered. Meta may charge per message.
 | `public/photos/` | Product photos, named by product id. Sources and licences are in `PHOTO-SOURCES.md` |
 | `data/wholemart.db` | SQLite database (`orders`, `order_items`) |
 
-Sample items and prices only. Customer mobile numbers are not verified.
+Sample items and prices only.

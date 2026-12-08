@@ -6,12 +6,9 @@ let catalog;
 let category = 'all';
 let query = '';
 const chosen = {}; // product id -> selected pack weight
+const wanted = {}; // product id -> quantity picked, before adding to the cart
+let added = ''; // product id just added, to confirm on its button
 let cart = loadCart(); // [{ id, kg, qty }]
-
-// The signed-in mobile number. It is not verified (that needs an OTP service).
-const validPhone = (p) => /^[6-9]\d{9}$/.test(p);
-let phone = localStorage.getItem('wm-phone') || '';
-if (!validPhone(phone)) phone = '';
 
 function loadCart() {
   try {
@@ -42,15 +39,22 @@ function card(p) {
   const pack = packOf(p.id, kg);
   const line = lineOf(p.id, kg);
   const off = Math.round((1 - pack.price / pack.mrp) * 100);
+  const qty = wanted[p.id] ?? 1;
   return `<article class="card">
     <div class="card-art">${photo(p)}<span>${kg} kg</span></div>
     <h3>${p.name}</h3>
     <p class="per-kg"><b>₹${(pack.price / kg).toFixed(2)}</b> per kg</p>
     <div class="price"><strong>${rupees(pack.price)}</strong><s>${rupees(pack.mrp)}</s><em>${off}% off</em></div>
-    <select class="pack" data-pack="${p.id}" aria-label="Pack size for ${p.name}">
-      ${WEIGHTS.map((w) => `<option value="${w}" ${w === kg ? 'selected' : ''}>${w} kg pack</option>`).join('')}
-    </select>
-    ${line ? stepper(p.id, kg, line.qty) : `<button class="add" data-add="${p.id}" aria-label="Add ${p.name} to cart">Add to cart</button>`}
+    <div class="choose">
+      <select data-pack="${p.id}" aria-label="Pack size for ${p.name}">
+        ${WEIGHTS.map((w) => `<option value="${w}" ${w === kg ? 'selected' : ''}>${w} kg</option>`).join('')}
+      </select>
+      <select data-qty="${p.id}" aria-label="Quantity of ${p.name}">
+        ${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}" ${i + 1 === qty ? 'selected' : ''}>Qty ${i + 1}</option>`).join('')}
+      </select>
+    </div>
+    <button class="add" data-add="${p.id}" aria-label="Add ${p.name} to cart">${added === p.id ? 'Added ✓' : 'Add to cart'}</button>
+    <p class="in-cart">${line ? `${line.qty} in cart` : ''}</p>
   </article>`;
 }
 
@@ -122,7 +126,7 @@ function renderCart() {
 
 function changeQty(id, kg, delta) {
   const line = lineOf(id, kg);
-  if (!line) cart.push({ id, kg, qty: 1 });
+  if (!line) cart.push({ id, kg, qty: delta });
   else line.qty = Math.min(999, line.qty + delta);
   cart = cart.filter((l) => l.qty > 0);
   localStorage.setItem('wm-cart', JSON.stringify(cart));
@@ -141,41 +145,21 @@ function openDrawer(open) {
   }
 }
 
-function renderAccount() {
-  $('signInLabel').innerHTML = phone ? `<span class="signed-number">${phone} · </span>Sign out` : 'Sign In';
-  $('phone').value = phone;
-}
-
-function openSignIn() {
-  $('signInPhone').value = $('signInError').textContent = '';
-  $('signInDialog').showModal();
-}
-
-$('signInBtn').addEventListener('click', () => {
-  if (!phone) return openSignIn();
-  phone = '';
-  localStorage.removeItem('wm-phone');
-  $('checkout').reset();
-  renderAccount();
-});
-$('signInCancel').addEventListener('click', () => $('signInDialog').close());
-$('signInForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const entered = $('signInPhone').value.trim();
-  if (!validPhone(entered)) {
-    $('signInError').textContent = 'Enter a 10-digit mobile number.';
-    return;
-  }
-  phone = entered;
-  localStorage.setItem('wm-phone', phone);
-  renderAccount();
-  $('signInDialog').close();
-});
-
 document.addEventListener('click', (e) => {
   const el = e.target.closest('button');
   if (!el) return;
-  if (el.dataset.add) changeQty(el.dataset.add, selectedKg(el.dataset.add), 1);
+  if (el.dataset.add) {
+    const id = el.dataset.add;
+    const qty = wanted[id] ?? 1;
+    delete wanted[id];
+    added = id;
+    changeQty(id, selectedKg(id), qty);
+    setTimeout(() => {
+      if (added !== id) return;
+      added = '';
+      renderProducts();
+    }, 1500);
+  }
   if (el.dataset.step) changeQty(el.dataset.id, Number(el.dataset.kg), Number(el.dataset.step));
   const nav = el.dataset.nav;
   if (nav) {
@@ -186,6 +170,7 @@ document.addEventListener('click', (e) => {
 });
 
 $('grid').addEventListener('change', (e) => {
+  if (e.target.dataset.qty) wanted[e.target.dataset.qty] = Number(e.target.value);
   if (!e.target.dataset.pack) return;
   chosen[e.target.dataset.pack] = Number(e.target.value);
   renderProducts();
@@ -205,18 +190,12 @@ $('searchForm').addEventListener('submit', (e) => e.preventDefault());
 $('openCart').addEventListener('click', () => openDrawer(true));
 $('closeCart').addEventListener('click', () => openDrawer(false));
 $('overlay').addEventListener('click', () => openDrawer(false));
-// Escape closes the sign-in dialog first, leaving the cart open.
-document.addEventListener('keydown', (e) => e.key === 'Escape' && !$('signInDialog').open && openDrawer(false));
+document.addEventListener('keydown', (e) => e.key === 'Escape' && openDrawer(false));
 
 $('checkout').addEventListener('submit', async (e) => {
   e.preventDefault();
   const button = $('placeOrder');
   const form = new FormData(e.target);
-  const entered = form.get('phone').trim();
-  if (!validPhone(entered)) {
-    $('error').textContent = 'Enter a 10-digit mobile number.';
-    return;
-  }
   button.disabled = true;
   $('error').textContent = '';
   try {
@@ -227,10 +206,6 @@ $('checkout').addEventListener('submit', async (e) => {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
-    // Remember the number for the next order.
-    phone = entered;
-    localStorage.setItem('wm-phone', phone);
-    renderAccount();
 
     cart = [];
     localStorage.removeItem('wm-cart');
@@ -239,11 +214,9 @@ $('checkout').addEventListener('submit', async (e) => {
     $('doneNo').textContent = data.orderNo;
     $('doneTotal').textContent = rupees(data.total);
     $('waSend').href = data.whatsappUrl;
-    $('waMine').href = data.customerWhatsappUrl;
-    $('waMine').textContent = `SEND TO MY WHATSAPP (+91 ${phone})`;
     $('doneMsg').textContent = data.storeNotified
-      ? 'The store has been sent your order on WhatsApp.'
-      : 'Send the order list on WhatsApp.';
+      ? 'The seller has been sent your order on WhatsApp.'
+      : 'One more step: tap the button, then press Send in WhatsApp so the seller gets your order.';
     $('waSend').hidden = data.storeNotified;
     $('waWarn').hidden = catalog.whatsappConfigured;
     $('drawerTitle').textContent = 'Order placed';
@@ -271,5 +244,4 @@ $('checkout').addEventListener('submit', async (e) => {
   cart = cart.filter((l) => packOf(l.id, l.kg) && l.qty > 0);
   renderProducts();
   renderCart();
-  renderAccount();
 })();

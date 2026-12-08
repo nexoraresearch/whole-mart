@@ -32,7 +32,7 @@
         for (const text of [
           o.order_no,
           new Date(o.created_at).toLocaleString('en-IN'),
-          [o.customer_name, o.phone, o.address].join('\n'),
+          [o.customer_name, o.phone, o.address].filter(Boolean).join('\n'),
           o.items.map((i) => `${i.product_name} ${i.pack_kg} kg x ${i.qty}`).join('\n'),
           `${o.total_kg} kg`,
           '₹' + o.total.toLocaleString('en-IN'),
